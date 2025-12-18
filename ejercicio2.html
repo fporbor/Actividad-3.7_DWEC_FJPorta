@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Frases frikis con colores aleatorios</title>
+
+    <style>
+        #contenido-informatica {
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            margin: 50px auto;
+        }
+
+        #texto-informatica {
+            font-size: 18px;
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+        }
+
+        #ver-mas-boton {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="contenido-informatica">
+        <p id="texto-informatica">
+            Algoritmo - frase utilizada por los programadores cuando no quieren explicar lo que han hecho.
+        </p>
+        <button id="ver-mas-boton">Ver más contenido</button>
+    </div>
+
+    <script>
+
+        const frasesFrikisInformatica = [
+            "Programar es como escribir un libro… pero si te equivocas, el lector te insulta.",
+            "En informática, el problema siempre está entre la silla y el teclado.",
+            "No funciona… pero no sé por qué. Ahora funciona… y tampoco sé por qué.",
+            "Hay 10 tipos de personas: las que entienden binario y las que no.",
+            "Si compila a la primera, algo va mal."
+        ];
+
+
+        const colores = [
+            "#ff0000", "#00ff00", "#0000ff", "#ff00ff", "#00ffff",
+            "#ff8000", "#8000ff", "#00ff80", "#ff0080", "#80ff00",
+            "#0080ff", "#ffbf00", "#bf00ff", "#00ffbf", "#bf00ff",
+            "#00bfff", "#ff00bf", "#80ff80", "#ff80ff", "#80ffff"
+        ];
+
+
+        function cambiarContenido() {
+
+            const indiceFrase = Math.floor(Math.random() * frasesFrikisInformatica.length);
+            const indiceColor = Math.floor(Math.random() * colores.length);
+
+            const texto = document.getElementById("texto-informatica");
+            const boton = document.getElementById("ver-mas-boton");
+
+            texto.innerHTML = frasesFrikisInformatica[indiceFrase];
+
+            texto.style.color = colores[indiceColor];
+            boton.style.backgroundColor = colores[indiceColor];
+        }
+
+        document.getElementById("ver-mas-boton")
+                .addEventListener("click", cambiarContenido);
+    </script>
+
+</body>
+</html>

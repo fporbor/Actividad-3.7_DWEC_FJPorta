@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ocultar y Mostrar Caja</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        #container {
+            text-align: center;
+        }
+        #box {
+            width: 100px;
+            height: 100px;
+            background-color: #3498db;
+            margin: 20px auto;
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #2ecc71;
+            color: #fff;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="box"></div>
+        <button id="toggleBtn">Ocultar Caja</button>
+    </div>
+
+    <script>
+        function toggleBox() {
+            const box = document.getElementById("box");
+            const button = document.getElementById("toggleBtn");
+
+            if (box.style.display === "none") {
+                box.style.display = "block";
+                button.textContent = "Ocultar Caja";
+            } else {
+                box.style.display = "none";
+                button.textContent = "Mostrar Caja";
+            }
+        }
+
+        document.getElementById("toggleBtn").addEventListener("click", toggleBox);
+    </script>
+
+</body>
+</html>
